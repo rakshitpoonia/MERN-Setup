@@ -1,7 +1,7 @@
 // configure env
 import dotenv from "dotenv";
-
 import express from "express";
+import cors from "cors";
 
 dotenv.config({
   path: "./.env",
@@ -14,6 +14,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static("public"));
 
+// cors setup
 app.use(
   cors({
     origin: process.env.CORS_ORIGIN || "https://localhost:5173",
