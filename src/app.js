@@ -3,6 +3,9 @@ import dotenv from "dotenv";
 import express from "express";
 import cors from "cors";
 
+// import db config function
+import connectDB from "./db/db.js";
+
 dotenv.config({
   path: "./.env",
 });
@@ -30,6 +33,13 @@ app.get("/", (req, res) => {
   res.send("Hello World!");
 });
 
-app.listen(PORT, () => {
-  console.log(`Server is running on port http://localhost:${PORT}`);
-});
+connectDB()
+  .then(() => {
+    app.listen(PORT, () => {
+      console.log(`Example app listening on port http://localhost:${PORT}`);
+    });
+  })
+  .catch((err) => {
+    console.error("MongoDB connection error", err);
+    process.exit(1);
+  });
