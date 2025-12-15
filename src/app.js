@@ -1,45 +1,37 @@
-// configure env
-import dotenv from "dotenv";
 import express from "express";
 import cors from "cors";
-
-// import db config function
-import connectDB from "./db/db.js";
-
-dotenv.config({
-  path: "./.env",
-});
-// process.env.{variable name} to access env variables
+import cookieParser from "cookie-parser";
 
 const app = express();
 
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+// basic configurations
+app.use(express.json({ limit: "16kb" }));
+app.use(express.urlencoded({ extended: true, limit: "16kb" }));
 app.use(express.static("public"));
+app.use(cookieParser());
 
-// cors setup
+// cors configurations
 app.use(
   cors({
-    origin: process.env.CORS_ORIGIN || "https://localhost:5173",
+    origin: process.env.CORS_ORIGIN?.split(",") || "http://locahost:5173",
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
   }),
 );
 
-const PORT = process.env.PORT || 3000;
+//  import the routes
+
+import healthCheckRouter from "./routes/healthcheck.routes.js";
+import authRouter from "./routes/auth.routes.js";
+import projectRouter from "./routes/project.routes.js";
+
+app.use("/api/v1/healthcheck", healthCheckRouter);
+app.use("/api/v1/auth", authRouter);
+app.use("/api/v1/projects", projectRouter);
 
 app.get("/", (req, res) => {
-  res.send("Hello World!");
+  res.send("Welcome to basecampy");
 });
 
-connectDB()
-  .then(() => {
-    app.listen(PORT, () => {
-      console.log(`Example app listening on port http://localhost:${PORT}`);
-    });
-  })
-  .catch((err) => {
-    console.error("MongoDB connection error", err);
-    process.exit(1);
-  });
+export default app;
