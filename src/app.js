@@ -31,7 +31,7 @@ app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/projects", projectRouter);
 
 app.get("/", (req, res) => {
-  res.send("Welcome to basecampy");
+  res.send("Welcome to the Server");
 });
 
 export default app;
