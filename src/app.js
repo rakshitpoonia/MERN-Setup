@@ -21,7 +21,6 @@ app.use(
 );
 
 //  import the routes
-
 import healthCheckRouter from "./routes/healthcheck.routes.js";
 import authRouter from "./routes/auth.routes.js";
 
