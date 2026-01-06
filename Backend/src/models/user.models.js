@@ -50,6 +50,7 @@ const userSchema = new Schema(
     },
     forgotPasswordExpiry: {
       type: Date,
+      x,
     },
     emailVerificationToken: {
       type: String,
